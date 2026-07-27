@@ -706,7 +706,7 @@ class GCViT(nn.Module):
 
         if self.frozen_stages >= 2:
             for i in range(0, self.frozen_stages - 1):
-                m = self.network[i]
+                m = self.levels[i]
                 m.eval()
                 for param in m.parameters():
                     param.requires_grad = False
