@@ -16,7 +16,7 @@ from mmdet.datasets import (build_dataloader, build_dataset,
                             replace_ImageToTensor)
 from mmdet.models import build_detector, build_backbone
 
-from nat import *
+from models.gc_vit import *
 
 
 def parse_args():
