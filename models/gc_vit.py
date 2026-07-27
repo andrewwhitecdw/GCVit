@@ -750,7 +750,7 @@ class GCViT(nn.Module):
 
     @torch.jit.ignore
     def no_weight_decay_keywords(self):
-        return {'rpb'}
+        return {'relative_position_bias_table'}
 
     def forward_features(self, x):
         x = self.patch_embed(x)
@@ -778,6 +778,7 @@ def _create_gc_vit(variant, pretrained=False, **kwargs):
         GCViT,
         variant,
         pretrained,
+        pretrained_cfg=default_cfgs[variant],
         **kwargs,
     )
 
