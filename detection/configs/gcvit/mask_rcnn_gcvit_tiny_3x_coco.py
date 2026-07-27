@@ -70,7 +70,7 @@ lr_config = dict(step=[27, 33])
 runner = dict(type='EpochBasedRunner', max_epochs=36)
 
 # Mixed precision
-fp16 = None
+fp16 = dict(loss_scale='dynamic')
 optimizer_config = dict(
    type="Fp16OptimizerHook",
    grad_clip=None,
