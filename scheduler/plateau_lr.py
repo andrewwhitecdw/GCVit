@@ -62,19 +62,19 @@ class PlateauLRScheduler(Scheduler):
         self.restore_lr = None
 
     def state_dict(self):
-        return {
-            'best': self.lr_scheduler.best,
-            'last_epoch': self.lr_scheduler.last_epoch,
-        }
+        state = super().state_dict()
+        state['base_scheduler'] = self.lr_scheduler.state_dict()
+        return state
 
     def load_state_dict(self, state_dict):
-        self.lr_scheduler.best = state_dict['best']
-        if 'last_epoch' in state_dict:
-            self.lr_scheduler.last_epoch = state_dict['last_epoch']
+        if 'base_scheduler' in state_dict:
+            self.lr_scheduler.load_state_dict(state_dict['base_scheduler'])
+            del state_dict['base_scheduler']
+        self.__dict__.update(state_dict)
 
     # override the base class step fn completely
     def step(self, epoch, metric=None):
-        if epoch <= self.warmup_t:
+        if epoch < self.warmup_t:
             lrs = [self.warmup_lr_init + epoch * s for s in self.warmup_steps]
             super().update_groups(lrs)
         else:
