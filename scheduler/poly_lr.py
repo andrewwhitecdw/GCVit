@@ -47,7 +47,7 @@ class PolyLRScheduler(Scheduler):
         assert t_initial > 0
         assert lr_min >= 0
         if t_initial == 1 and cycle_mul == 1 and cycle_decay == 1:
-            _logger.warning("Cosine annealing scheduler will have no effect on the learning "
+            _logger.warning("Polynomial scheduler will have no effect on the learning "
                             "rate since t_initial = t_mul = eta_mul = 1.")
         self.t_initial = t_initial
         self.power = power
